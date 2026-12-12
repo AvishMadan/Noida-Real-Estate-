@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Noida Real Estate Sales Desk</title>
+<style>body{font:16px/1.5 system-ui,Arial,sans-serif;margin:0;padding:32px;color:#17263c;background:#f4f7fb}main{max-width:760px;margin:10vh auto;background:white;padding:28px;border:1px solid #e3e9f0;border-radius:14px}a{display:inline-block;background:#234f83;color:white;text-decoration:none;padding:12px 18px;border-radius:8px}p{color:#52647b}</style></head>
+<body><main><h2>Opening Noida Real Estate Sales Desk…</h2><p id="status">Loading your dashboard.</p><script>
+(async()=>{try{
+ const res=await fetch('./assets/dashboard.html.gz.b64'); if(!res.ok) throw new Error('Dashboard data not found.');
+ const b64=(await res.text()).trim(); const bin=atob(b64); const bytes=Uint8Array.from(bin,c=>c.charCodeAt(0));
+ const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+ let page=await new Response(stream).text();
+ page=page.replace('</header>', '</header><div style="max-width:1120px;margin:8px auto;padding:8px 18px"><a href="./Sales_Desk.xlsx" download style="display:inline-block;background:#16775b;color:#fff;padding:9px 13px;border-radius:8px;text-decoration:none">Download Excel Master</a></div>');
+ document.open();document.write(page);document.close();
+ }catch(e){document.getElementById('status').textContent='Could not load dashboard: '+e.message;}})();
+</script></main></body></html>
