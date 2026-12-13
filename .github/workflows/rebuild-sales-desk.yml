@@ -18,14 +18,14 @@ jobs:
 
       - name: Assemble and commit updated workbook
         run: |
-          for part in 01 02 03 04 05; do
+          for part in 01 02 03 04 05 06 07 08 09 10; do
             if [ ! -s "workbook-parts/part${part}.b64" ]; then
-              echo "Workbook part ${part} has not arrived yet; waiting for the remaining parts."
+              echo "Missing workbook part ${part}; skipping until all parts arrive."
               exit 0
             fi
           done
 
-          cat workbook-parts/part01.b64 workbook-parts/part02.b64 workbook-parts/part03.b64 workbook-parts/part04.b64 workbook-parts/part05.b64 | base64 --decode > Sales_Desk.xlsx
+          cat workbook-parts/part01.b64 workbook-parts/part02.b64 workbook-parts/part03.b64 workbook-parts/part04.b64 workbook-parts/part05.b64 workbook-parts/part06.b64 workbook-parts/part07.b64 workbook-parts/part08.b64 workbook-parts/part09.b64 workbook-parts/part10.b64 | base64 --decode > Sales_Desk.xlsx
           unzip -t Sales_Desk.xlsx
 
           git config user.name "github-actions[bot]"
